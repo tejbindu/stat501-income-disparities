@@ -94,6 +94,9 @@ compile <- function() {
 tryCatch({
   compile()
   compile()
+  tex_log <- readLines(file.path(build_dir,"report.log"),warn=FALSE)
+  overfull <- grep("Overfull [hv]box",tex_log,value=TRUE)
+  if (length(overfull)) stop("LaTeX reported overfull boxes:\n",paste(overfull,collapse="\n"))
   pdf <- file.path(build_dir,"report.pdf")
   if (!file.exists(pdf) || file.info(pdf)$size < 10000) stop("pdflatex did not produce a valid report PDF.")
   dir.create(dirname(out_path),recursive=TRUE,showWarnings=FALSE)
