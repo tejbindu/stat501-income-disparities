@@ -162,7 +162,8 @@ for (i in seq_along(c("mean","high","low"))) {
   grid.text(fmt_num(z$z,2),x=.80,y=yy,just="left",gp=gpar(fontsize=6.5,col=ink))
   grid.text(fmt_p(z$p,z$log_p),x=.92,y=yy,just="right",gp=gpar(fontsize=6.5,col=ink))
 }
-grid.text("M = married-couple; N = nonfamily. The below-$25k difference is N - M; other differences are M - N. Shares and differences are percentage points. Tests are per contrast, alpha = .05.",x=.08,y=.365,just="left",gp=gpar(fontsize=7,col=muted))
+grid.text("M = married-couple; N = nonfamily. Below $25k is N - M; the other differences are M - N.",x=.08,y=.385,just="left",gp=gpar(fontsize=7,col=muted))
+grid.text("Group shares are percentages; share differences are percentage points. Dollar intervals are in 2025 inflation-adjusted dollars. Alpha = .05.",x=.08,y=.36,just="left",gp=gpar(fontsize=7,col=muted))
 meanr <- getc("mean"); hir <- getc("high"); lor <- getc("low")
 decision <- function(r, two=FALSE) if (is.finite(r$p) && r$p < .05) "reject" else "do not reject"
 summary <- sprintf("The estimated mean difference is %s (95%% CI %s to %s; p %s). The $100,000-or-more share difference is %s percentage points (95%% CI %s to %s; p %s). The under-$25,000 share difference, oriented nonfamily minus married, is %s percentage points (95%% CI %s to %s; p %s). At the 5%% level, we %s the mean null, %s the high-income null, and %s the low-income null.", fmt_dollar(meanr$difference),fmt_dollar(meanr$ci_low),fmt_dollar(meanr$ci_high),fmt_p(meanr$p,meanr$log_p),fmt_num(hir$difference),fmt_num(hir$ci_low),fmt_num(hir$ci_high),fmt_p(hir$p,hir$log_p),fmt_num(lor$difference),fmt_num(lor$ci_low),fmt_num(lor$ci_high),fmt_p(lor$p,lor$log_p),decision(meanr),decision(hir),decision(lor))
