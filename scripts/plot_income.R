@@ -23,12 +23,11 @@ plot_income_distribution <- function(data, newpage = TRUE) {
   grid::grid.rect(gp = grid::gpar(fill = "white", col = NA))
   grid::pushViewport(grid::viewport(x = .57, y = .52, width = .82, height = .70,
                                     xscale = c(.5, 10.5), yscale = c(0, max_y), clip = "on"))
-  for (y in pretty(c(0, max_y), n = 4)) if (y >= 0 && y <= max_y) {
+  tick_values <- pretty(c(0, max_y), n = 4)
+  tick_values <- tick_values[tick_values >= 0 & tick_values <= max_y]
+  for (y in tick_values) {
     grid::grid.lines(x = grid::unit(c(.5, 10.5), "native"), y = grid::unit(y, "native"),
                      gp = grid::gpar(col = "#E4E7EB", lwd = .6))
-    grid::grid.text(format(y, trim = TRUE), x = grid::unit(-.18, "npc"),
-                    y = grid::unit(y/max_y, "npc"), just = "right",
-                    gp = grid::gpar(cex = .68, col = "#4B5563"))
   }
   for (i in 1:10) for (j in 1:2) {
     x <- i + if (j == 1) -.19 else .19
@@ -37,6 +36,14 @@ plot_income_distribution <- function(data, newpage = TRUE) {
                     gp = grid::gpar(fill = cols[j], col = NA))
   }
   grid::popViewport()
+  # Numeric tick labels sit in the reserved left strip, outside the clipped plot.
+  plot_y <- .52 - .70/2
+  plot_h <- .70
+  for (y in tick_values) {
+    grid::grid.text(format(y, trim = TRUE), x = .14,
+                    y = plot_y + plot_h * y/max_y, just = "right",
+                    gp = grid::gpar(cex = .68, col = "#4B5563"))
+  }
   grid::pushViewport(grid::viewport(x = .57, y = .145, width = .82, height = .10,
                                     xscale = c(.5, 10.5), clip = "on"))
   for (i in 1:10) grid::grid.text(labels[i], x = grid::unit(i, "native"), y = .5,
