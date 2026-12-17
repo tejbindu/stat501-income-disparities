@@ -1,0 +1,105 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{ink}{HTML}{19324D}
+\definecolor{muted}{HTML}{536579}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\captionsetup{font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}
+\hypersetup{colorlinks=true,allcolors=ink}
+\pagestyle{plain}
+\input{stats.tex}
+
+\title{\vspace{-1.2em}\Large\bfseries Income Disparities Between Married-Couple Families and Nonfamily Households}
+\author{Dhanshri Ahir, Dhruv Kalra, Pradnya Apte, and Yash Pathak\\[-0.25em]
+\normalsize STAT 501, Fall 2026}
+\date{\normalsize United States, 2025 American Community Survey}
+
+\begin{document}
+\maketitle
+\vspace{-1.6em}
+
+\section{Introduction}
+National income averages can conceal differences across living arrangements. Married-couple families can combine income from several members, while many nonfamily households consist of one person. We compare income at the center and at the ends of the distribution to measure how large these differences are.
+
+Using the 2025 American Community Survey (ACS), we ask whether mean income differs between married-couple families and nonfamily households, whether income of at least \$100,000 is more common among married-couple families, and whether income below \$25,000 is more common among nonfamily households.
+
+\section{Data}
+We use national 2025 ACS 1-year estimates from Census table S1901 (reference~\ref{ref:s1901}). The underlying unit is an occupied household. A married-couple family has a householder living with a spouse. In a nonfamily household, the householder lives alone or only with unrelated people. We compare these two groups and exclude other family households.
+
+The ACS measures income in the previous 12 months, expressed here in 2025 inflation-adjusted dollars. The married-couple family income measure combines income from family members aged 15 or older. Nonfamily household income includes income from the householder and other household members aged 15 or older (reference~\ref{ref:defs}). The table gives survey-weighted population counts, means, medians, ten bracket shares, and 90\% margins of error (MOEs).
+
+\begin{table}[htbp]
+\centering
+\caption{Published S1901 estimates by household type.}
+\label{tab:descriptive}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Household type & Weighted count & Mean (90\% MOE) & Median (90\% MOE) \\
+\midrule
+\MeanDescriptiveRow
+\NonfamilyDescriptiveRow
+\bottomrule
+\end{tabular}
+\caption*{Counts are weighted population estimates, not survey sample sizes.}
+\end{table}
+
+The distributions separate most clearly at their ends. Nonfamily households have a higher within-group share in every bracket below \$75,000, while married-couple families are more concentrated in the highest brackets. The medians fall in the \$50,000--\$74,999 and \$100,000--\$149,999 brackets, respectively.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\linewidth]{income_distribution.pdf}
+\caption{Household income distribution by household type. Bars are percentages within each group. Source: 2025 ACS 1-year Subject Table S1901.}
+\label{fig:distribution}
+\end{figure}
+
+\section{Analysis}
+We define signed contrasts as married-couple minus nonfamily for the mean and the share at or above \$100,000, and nonfamily minus married-couple for the share below \$25,000. For the mean, $H_0: \Delta=0$ versus $H_A: \Delta\ne 0$. For each share, $H_0: \Delta\leq 0$ versus $H_A: \Delta>0$. Each share sums its three adjacent published brackets. We use $\alpha=0.05$ for each planned test.
+
+We divide each published 90\% MOE by 1.645 to estimate its standard error. Because S1901 does not publish covariances, the working standard error for each contrast is the square root of the sum of squared component standard errors, assuming zero covariance. We calculate $z=\Delta/SE(\Delta)$ and two-sided 95\% Wald intervals $\Delta\pm1.96SE(\Delta)$. The normal approximation is reasonable for these large national estimates and small published errors relative to the estimates. These are survey-weighted summaries, not household records or unweighted trial counts; ordinary household-level $t$ and two-proportion tests are therefore unsuitable. Method details follow Census guidance (reference~\ref{ref:testing}).
+
+\begin{table}[htbp]
+\centering
+\caption{Contrasts, confidence intervals, and tests.}
+\label{tab:contrasts}
+\scriptsize
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Contrast & Married / nonfamily & Difference & 95\% CI & $z$ & $p$ \\
+\midrule
+\MeanContrastRow
+\HighContrastRow
+\LowContrastRow
+\bottomrule
+\end{tabular}
+\caption*{Group estimates are percentages for share contrasts; share differences and intervals are percentage points. Dollar values are 2025 inflation-adjusted dollars. Below \$25,000 is nonfamily minus married-couple; other differences are married-couple minus nonfamily. $p$-values are per contrast.}
+\end{table}
+
+The estimated mean is higher for married-couple families, and the 95\% interval excludes zero. The married-couple share at or above \$100,000 is higher, while the nonfamily share below \$25,000 is higher; both share intervals also exclude zero. We reject all three null hypotheses at the 5\% level. The computed $p$-values are below 0.001 for each comparison.
+
+\section{Conclusions}
+In 2025, married-couple families had a mean income \MeanGap{} higher than nonfamily households. Their share at or above \$100,000 was \HighGap{} percentage points higher, while nonfamily households' share below \$25,000 was \LowGap{} percentage points higher.
+
+As a sensitivity check for unknown covariance, we add the component standard errors to bound the standard error of each contrast under any covariance pattern. The resulting 95\% intervals are \MeanBoundCI{} for the mean difference, \HighBoundCI{} percentage points for the \$100,000-or-more difference, and \LowBoundCI{} points for the below-\$25,000 difference. All three decisions are unchanged.
+
+These comparisons are descriptive. Household size, number of earners, age, employment, and geography may contribute to the gaps; the published totals do not show how household members share resources. Sampling intervals address sampling variability, while nonresponse, reporting error, and imputation may also affect the estimates. ACS public-use microdata with replicate weights could estimate uncertainty directly and compare households of similar size or number of earners. If collecting new data, we would sample across regions and record household composition, who earns income, and individual incomes to compare similar-size households and examine income per person.
+
+\section*{References}
+\begin{enumerate}
+\setlength{\itemsep}{0.2em}
+\item\label{ref:s1901} U.S. Census Bureau. \emph{2025 ACS 1-Year Estimates, table S1901, United States}. \url{https://data.census.gov/table/ACSST1Y2025.S1901?g=010XX00US}
+\item\label{ref:testing} U.S. Census Bureau. \emph{Instructions for Applying Statistical Testing to ACS Data}. \url{https://www2.census.gov/programs-surveys/acs/tech_docs/statistical_testing/2025_Instructions_for_Stat_Testing_ACS.pdf}
+\item\label{ref:defs} U.S. Census Bureau. \emph{2025 ACS Subject Definitions, Household Type and Income}. \url{https://www2.census.gov/programs-surveys/acs/tech_docs/subject_definitions/2025_ACSSubjectDefinitions.pdf}
+\end{enumerate}
+
+\end{document}

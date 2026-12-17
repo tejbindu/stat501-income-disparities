@@ -8,12 +8,12 @@ This project compares the national income distributions of married-couple famili
 
 - [Final report](output/pdf/stat501-income-disparities.pdf)
 - [Income distribution figure](results/income_distribution.pdf), [descriptive estimates](results/descriptive.csv), and [hypothesis tests and confidence intervals](results/contrasts.csv)
-- [R analysis](scripts/analyze.R), [figure source](scripts/plot_income.R), and [report renderer](scripts/report.R)
+- [R analysis](scripts/analyze.R), [figure source](scripts/plot_income.R), [LaTeX report source](report/report.tex), and [report build driver](scripts/report.R)
 - [Analysis input](data/s1901_2025_us.csv), [official Census table response](data/census_s1901_2025_us_response.json), [variable metadata](data/S1901_group_metadata.json), and [input rebuild script](data/acquire_s1901_2025.R)
 
 ## Reproduce the results
 
-Run these commands from the project root. The analysis and report use the checked-in data snapshot and run offline in R.
+Run these commands from the project root. The analysis and report use the checked-in data snapshot and run offline. Report rendering requires R, `pdflatex`, and the standard LaTeX packages used in `report/report.tex` (geometry, lmodern, microtype, amsmath, booktabs, graphicx, caption, xcolor, and hyperref).
 
 ```sh
 Rscript scripts/analyze.R
