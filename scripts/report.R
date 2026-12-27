@@ -75,6 +75,10 @@ stats <- c(
   sprintf("\\newcommand{\\LowContrastRow}{%s}",contrast_row(lowr,"Below \\$25,000 (percentage points)"))
 )
 
+# Keep the source tree independently compilable in the desktop editor.
+dir.create(file.path(root, "report"), recursive=TRUE, showWarnings=FALSE)
+writeLines(stats, file.path(root, "report", "stats.tex"), useBytes=TRUE)
+
 build_dir <- tempfile("stat501-latex-")
 dir.create(build_dir)
 writeLines(readLines(tex_path,warn=FALSE),file.path(build_dir,"report.tex"),useBytes=TRUE)

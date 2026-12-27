@@ -1,4 +1,4 @@
-# Rebuild the analysis snapshot from preserved official Census table response.
+# Rebuild the analysis CSV from the preserved official Census table response.
 # Run from project root; requires jsonlite.
 response <- jsonlite::fromJSON(
   file.path('data', 'census_s1901_2025_us_response.json'), simplifyVector = FALSE

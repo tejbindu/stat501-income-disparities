@@ -13,14 +13,14 @@ This project compares the national income distributions of married-couple famili
 
 ## Reproduce the results
 
-Run these commands from the project root. The analysis and report use the checked-in data snapshot and run offline. Report rendering requires R, `pdflatex`, and the standard LaTeX packages used in `report/report.tex` (geometry, lmodern, microtype, amsmath, booktabs, graphicx, caption, xcolor, and hyperref).
+Run these commands from the project root. The analysis and report use the checked-in official Census response and run offline. The response preserves the S1901 estimate and 90% margin-of-error cells used by the analysis, along with the Census API and metadata URLs. Report rendering requires R, `pdflatex`, and the standard LaTeX packages used in `report/report.tex` (geometry, lmodern, microtype, amsmath, booktabs, graphicx, xcolor, and hyperref).
 
 ```sh
 Rscript scripts/analyze.R
 Rscript scripts/report.R
 ```
 
-To rebuild the snapshot from the checked-in Census JSON and metadata, install the R package `jsonlite` and run `Rscript data/acquire_s1901_2025.R` first. The snapshot retains estimates and published 90% margins of error for S1901 columns `C03` and `C04`, rows `001`–`013`. Rows `002`–`011` are within-group percentages, rounded by Census to one decimal place. [Official S1901 national table](https://data.census.gov/table/ACSST1Y2025.S1901?g=010XX00US) · [Census variable definitions](https://api.census.gov/data/2025/acs/acs1/subject/groups/S1901.html)
+To rebuild the CSV from the checked-in official Census response, install the R package `jsonlite` and run `Rscript data/acquire_s1901_2025.R`. The response retains estimates and published 90% margins of error for S1901 columns `C03` and `C04`, rows `001`–`013`. Rows `002`–`011` are within-group percentages, rounded by Census to one decimal place. [Official S1901 national table](https://data.census.gov/table/ACSST1Y2025.S1901?g=010XX00US) · [Census variable definitions](https://api.census.gov/data/2025/acs/acs1/subject/groups/S1901.html)
 
 ## Read the analysis output
 
